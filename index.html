@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Free Academic Tools for College Students | Boost Your Performance</title>
+    <meta name="description" content="Discover the best free academic tools for college students, from citation managers to CGPA trackers. Boost your academic performance today.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-heading: #1e293b;
+            --text-body: #475569;
+            --text-muted: #64748b;
+            --accent: #10b981;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --card-shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Layout --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .container {
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--text-heading);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.1), transparent),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.05), transparent);
+            padding-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            color: var(--text-heading);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        /* --- Info Section --- */
+        .info-section {
+            background-color: var(--surface);
+            border-radius: 24px;
+            margin: 40px auto;
+            box-shadow: var(--card-shadow);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 868px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        .info-text h2 {
+            text-align: left;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        /* --- Tools Grid --- */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tool-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.02);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .tool-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: rgba(99, 102, 241, 0.1);
+        }
+
+        .tool-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-heading);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tool-card .icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .backlink {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.2s;
+        }
+
+        .backlink:hover {
+            border-bottom-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        /* --- Tips Section --- */
+        .tips-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tip-item {
+            background: var(--surface);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            box-shadow: var(--card-shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .tip-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 20px;
+            background: var(--text-heading);
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .disclaimer {
+            font-size: 0.875rem;
+            margin-top: 2rem;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav style="position: fixed; top: 0; width: 100%; padding: 20px; z-index: 100; backdrop-filter: blur(10px); background: rgba(248, 250, 252, 0.8);">
+            <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-weight: 800; color: var(--primary); font-size: 1.25rem;">AcademiaTools</div>
+                <div style="display: flex; gap: 30px;">
+                    <a href="#importance" style="text-decoration: none; color: var(--text-heading); font-weight: 500; font-size: 0.9rem;">Importance</a>
+                    <a href="#tools" style="text-decoration: none; color: var(--text-heading); font-weight: 500; font-size: 0.9rem;">Tools</a>
+                    <a href="#tips" style="text-decoration: none; color: var(--text-heading); font-weight: 500; font-size: 0.9rem;">Tips</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="fade-in">Boost Your Academic Performance with the Right Tools</h1>
+                <p class="fade-in">Succeeding in college isn't just about hard work—it's about working smart. Discover the free essential digital toolkit every modern student needs.</p>
+                <div class="fade-in">
+                    <a href="#tools" class="btn">Explore Free Tools</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="importance" class="info-section">
+            <div class="info-grid">
+                <div class="info-text fade-in">
+                    <h2>The Power of Academic Planning</h2>
+                    <p>Maintaining a high GPA isn't an accident; it's the result of consistent monitoring and strategic planning. When you track your progress, you can identify areas for improvement before they become critical issues.</p>
+                    <p>Strategic students use data to drive their studies. Understanding where you stand allows you to allocate time more effectively and reduces the stress of uncertainty during finals week.</p>
+                </div>
+                <div class="highlight-box fade-in">
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Why Track Your CGPA?</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 1rem; display: flex; gap: 10px;">• Visualize your trajectory early.</li>
+                        <li style="margin-bottom: 1rem; display: flex; gap: 10px;">• Stay qualified for scholarships.</li>
+                        <li style="margin-bottom: 1rem; display: flex; gap: 10px;">• Set realistic grade targets for each semester.</li>
+                        <li style="margin-bottom: 1rem; display: flex; gap: 10px;">• Build a competitive profile for post-grad.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools">
+            <div class="container">
+                <h2 class="fade-in">Top Free Student Tools</h2>
+                <div class="tools-grid">
+                    <!-- Grammarly -->
+                    <div class="tool-card">
+                        <div class="icon">G</div>
+                        <h3>Grammarly</h3>
+                        <p>An essential AI writing assistant that checks for grammar, punctuation, and clarity. It's like having a personal editor for every essay and email you write.</p>
+                    </div>
+
+                    <!-- Zotero -->
+                    <div class="tool-card">
+                        <div class="icon">Z</div>
+                        <h3>Zotero</h3>
+                        <p>Stop stressing over bibliographies. Zotero is an open-source tool that helps you collect, organize, annotate, cite, and share your research sources instantly.</p>
+                    </div>
+
+                    <!-- CGPA Hub -->
+                    <div class="tool-card">
+                        <div class="icon">C</div>
+                        <h3>CGPA Hub</h3>
+                        <p>Managing your grades shouldn't be a headache. By using an <a href="https://cgpahub.com" class="backlink">accurate CGPA tracking tool</a>, students can easily forecast their final results and stay on top of their academic goals throughout the semester.</p>
+                    </div>
+
+                    <!-- Notion -->
+                    <div class="tool-card">
+                        <div class="icon">N</div>
+                        <h3>Notion</h3>
+                        <p>The all-in-one workspace for notes, tasks, and wikis. Many students use Notion to build a "Second Brain" to keep track of every syllabus, lecture note, and deadline.</p>
+                    </div>
+
+                    <!-- Google Scholar -->
+                    <div class="tool-card">
+                        <div class="icon">S</div>
+                        <h3>Google Scholar</h3>
+                        <p>The gold standard for academic research. Easily search for peer-reviewed papers, theses, books, and abstracts from academic publishers and professional societies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tips">
+            <div class="container">
+                <h2 class="fade-in">Tips for Effective Tool Use</h2>
+                <div class="tips-list">
+                    <div class="tip-item fade-in">
+                        <div class="tip-number">1</div>
+                        <div>
+                            <h4 style="color: var(--text-heading); margin-bottom: 5px;">Consistency is Key</h4>
+                            <p style="margin: 0; font-size: 0.95rem;">Enter your grades or bibliographic data as you go. Don't wait until the end of the semester when you're overwhelmed.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item fade-in">
+                        <div class="tip-number">2</div>
+                        <div>
+                            <h4 style="color: var(--text-heading); margin-bottom: 5px;">Don't Over-Tool</h4>
+                            <p style="margin: 0; font-size: 0.95rem;">Pick 2-3 essential tools and master them. Having too many apps can actually lead to productivity fragmentation.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item fade-in">
+                        <div class="tip-number">3</div>
+                        <div>
+                            <h4 style="color: var(--text-heading); margin-bottom: 5px;">Cloud Sync Everything</h4>
+                            <p style="margin: 0; font-size: 0.95rem;">Always ensure your notes and research are synced. Losing a laptop shouldn't mean losing your academic progress.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div style="font-weight: 800; color: white; font-size: 1.5rem; margin-bottom: 1rem;">AcademiaTools</div>
+            <p>Empowering students with the best digital resources for academic success.</p>
+            
+            <div class="disclaimer">
+                <strong>Academic Disclaimer:</strong> The tools mentioned on this page are for informational purposes only. While we recommend these resources for academic aid, students should always adhere to their institution's academic integrity policies regarding the use of AI and external software.
+            </div>
+
+            <div class="copyright">
+                &copy; 2025 AcademiaTools. Built for students, by students.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    // If it's a tool card, we want a special class if needed, or just use fade-in
+                    if (entry.target.classList.contains('tool-card')) {
+                        entry.target.classList.add('visible');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Targeted elements for animation
+        document.querySelectorAll('.fade-in, .tool-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Stagger tool card animations for a better effect
+        const toolCards = document.querySelectorAll('.tool-card');
+        toolCards.forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
